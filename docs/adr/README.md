@@ -16,5 +16,7 @@ Chaque ADR documente une décision d'architecture du projet Archmy : contexte, o
 | [ADR-010](ADR-010-Post-correction-et-extraction-par-LLM.docx) | Post-correction et extraction par LLM |
 | [ADR-011](ADR-011-Relecture-humaine-et-reentrainement.docx) | Relecture humaine et réentraînement |
 | [ADR-012](ADR-012-Banc-d-essai-et-demarche-d-evaluation.docx) | Banc d'essai et démarche d'évaluation |
+| [ADR-013](ADR-013-Phase-0-Audit-recolement-et-preparation.docx) | Phase 0 : audit, récolement et préparation |
+| [ADR-014](ADR-014-Stockage-des-donnees-numeriques.docx) | Stockage des données numériques |
 
 Les nouveaux ADR suivent la même convention de nommage : `ADR-NNN-Titre-court.docx`.
