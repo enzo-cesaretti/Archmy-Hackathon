@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Génère la voix off, un fichier par phrase, et timings.json.
 
-Usage : python3 tts.py edge   (voix neuronale Microsoft, besoin de speech.platform.bing.com)
+Usage : python3 tts.py eleven (ElevenLabs, besoin de api.elevenlabs.io et ELEVENLABS_API_KEY ;
+                               ELEVEN_VOICE = id de voix, ELEVEN_MODEL défaut eleven_multilingual_v2)
+        SRC_DIR=... python3 tts.py files  (mp3 déjà générés, nommés <scene>_<i>.mp3)
+        python3 tts.py edge   (voix neuronale Microsoft, besoin de speech.platform.bing.com)
         python3 tts.py pico   (voix hors ligne, sert seulement à estimer le minutage)
 Variables : VOICE (défaut fr-FR-HenriNeural), RATE (défaut -4%)
 """
@@ -28,12 +31,30 @@ async def edge(text, mp3):
     await c.save(mp3)
 
 
+def eleven(text, mp3):
+    import urllib.request
+    vid = os.environ.get("ELEVEN_VOICE", "JBFqnCBsd6RMkjVDRZzb")
+    body = json.dumps({"text": text, "model_id": os.environ.get("ELEVEN_MODEL", "eleven_multilingual_v2"),
+                       "voice_settings": {"stability": 0.5, "similarity_boost": 0.75, "style": 0.15,
+                                          "use_speaker_boost": True}}).encode()
+    req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{vid}?output_format=mp3_44100_128",
+                                 data=body, headers={**({"xi-api-key": os.environ["ELEVENLABS_API_KEY"]} if os.environ.get("ELEVENLABS_API_KEY") else {}),
+                                                     "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        open(mp3, "wb").write(r.read())
+
+
 timings = []
 for sc in scenes:
     items = []
     for i, text in enumerate(sc["chunks"]):
         wav = os.path.join(out, f"{sc['id']}_{i}.wav")
-        if backend == "edge":
+        if backend == "files":  # mp3 déjà générés (ex. export ElevenLabs), un par phrase : <scene>_<i>.mp3
+            src = os.path.join(os.environ["SRC_DIR"], f"{sc['id']}_{i}.mp3")
+        elif backend == "eleven":
+            src = wav[:-4] + ".mp3"
+            eleven(text, src)
+        elif backend == "edge":
             mp3 = wav[:-4] + ".mp3"
             for attempt in range(4):
                 try:
@@ -51,5 +72,6 @@ for sc in scenes:
         items.append({"text": text, "file": os.path.basename(wav), "dur": round(dur(wav), 3)})
         print(sc["id"], i, items[-1]["dur"], file=sys.stderr)
     timings.append({"id": sc["id"], "chunks": items})
-json.dump({"backend": backend, "voice": VOICE if backend == "edge" else "pico", "scenes": timings},
+json.dump({"backend": backend, "voice": {"edge": VOICE, "eleven": os.environ.get("ELEVEN_VOICE", "JBFqnCBsd6RMkjVDRZzb"),
+                                         "files": os.environ.get("VOICE_NAME", "fichiers")}.get(backend, "pico"), "scenes": timings},
           open(os.path.join(HERE, "timings.json"), "w"), ensure_ascii=False, indent=1)
