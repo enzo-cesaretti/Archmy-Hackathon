@@ -1,6 +1,6 @@
 # Vidéo de présentation Archmy
 
-**Version actuelle** : [`archmy-presentation-apercu-sans-voix.mp4`](archmy-presentation-apercu-sans-voix.mp4), aperçu de 2 min 32 en 1080p avec sous-titres et musique, sans narrateur (la voix off sera ajoutée dans une prochaine version). Les sources sont dans [`source/`](source/).
+**Version actuelle** : [`archmy-presentation.mp4`](archmy-presentation.mp4), vidéo de 2 min 12 en 1080p avec narrateur (voix française fr-FR-HenriNeural), sous-titres et musique. Les sources sont dans [`source/`](source/).
 
 Chaîne de rendu de la vidéo (1920×1080, 25 i/s, ~2 min 30) : 12 scènes animées en HTML, capturées image par image, sous-titres incrustés, musique générée localement et voix off française.
 
