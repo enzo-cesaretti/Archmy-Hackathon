@@ -1,0 +1,246 @@
+{
+ "backend": "files",
+ "voice": "ElevenLabs Adrian Laurent (eleven_multilingual_v2)",
+ "scenes": [
+  {
+   "id": "intro",
+   "chunks": [
+    {
+     "text": "Archmy.",
+     "file": "intro_0.wav",
+     "dur": 0.515
+    },
+    {
+     "text": "Les archives patients, enfin lisibles.",
+     "file": "intro_1.wav",
+     "dur": 2.154
+    }
+   ]
+  },
+  {
+   "id": "contexte",
+   "chunks": [
+    {
+     "text": "À l'hôpital de Moulins, des décennies d'histoire médicale dorment dans les archives papier.",
+     "file": "contexte_0.wav",
+     "dur": 5.602
+    },
+    {
+     "text": "Des dossiers patients du dix-neuvième siècle à aujourd'hui,",
+     "file": "contexte_1.wav",
+     "dur": 3.182
+    },
+    {
+     "text": "imprimés, dactylographiés, et très souvent écrits à la main.",
+     "file": "contexte_2.wav",
+     "dur": 3.338
+    }
+   ]
+  },
+  {
+   "id": "probleme",
+   "chunks": [
+    {
+     "text": "Pourtant, au chevet du patient, ces informations restent hors de portée.",
+     "file": "probleme_0.wav",
+     "dur": 4.085
+    },
+    {
+     "text": "Retrouver une allergie ou un antécédent peut prendre de longues minutes,",
+     "file": "probleme_1.wav",
+     "dur": 4.019
+    },
+    {
+     "text": "quand ce n'est pas tout simplement impossible.",
+     "file": "probleme_2.wav",
+     "dur": 2.203
+    }
+   ]
+  },
+  {
+   "id": "solution",
+   "chunks": [
+    {
+     "text": "Archmy change la donne.",
+     "file": "solution_0.wav",
+     "dur": 1.16
+    },
+    {
+     "text": "Les documents sont numérisés, lus par une intelligence artificielle capable de déchiffrer l'écriture manuscrite,",
+     "file": "solution_1.wav",
+     "dur": 7.523
+    },
+    {
+     "text": "puis organisés en un dossier clair.",
+     "file": "solution_2.wav",
+     "dur": 1.707
+    },
+    {
+     "text": "Tout ce travail se fait en amont : à l'écran, il ne reste que l'essentiel.",
+     "file": "solution_3.wav",
+     "dur": 4.537
+    }
+   ]
+  },
+  {
+   "id": "recherche",
+   "chunks": [
+    {
+     "text": "Tout commence par une recherche simple.",
+     "file": "recherche_0.wav",
+     "dur": 1.71
+    },
+    {
+     "text": "Un nom, une date de naissance, ou le bracelet du patient :",
+     "file": "recherche_1.wav",
+     "dur": 3.654
+    },
+    {
+     "text": "en quelques secondes, ses archives sont là.",
+     "file": "recherche_2.wav",
+     "dur": 2.133
+    }
+   ]
+  },
+  {
+   "id": "dossier",
+   "chunks": [
+    {
+     "text": "Le dossier s'ouvre sur ce qu'il faut savoir pour les soins,",
+     "file": "dossier_0.wav",
+     "dur": 2.767
+    },
+    {
+     "text": "comme une allergie à la pénicilline notée en mille neuf cent quatre-vingt-sept.",
+     "file": "dossier_1.wav",
+     "dur": 4.934
+    },
+    {
+     "text": "Et chaque information indique le document d'où elle provient.",
+     "file": "dossier_2.wav",
+     "dur": 2.902
+    }
+   ]
+  },
+  {
+   "id": "synthese",
+   "chunks": [
+    {
+     "text": "Le récapitulatif retrace son parcours, du plus récent au plus ancien :",
+     "file": "synthese_0.wav",
+     "dur": 4.805
+    },
+    {
+     "text": "chutes, opérations, maladies au long cours.",
+     "file": "synthese_1.wav",
+     "dur": 3.003
+    },
+    {
+     "text": "Des décennies d'archives, résumées en une seule page.",
+     "file": "synthese_2.wav",
+     "dur": 3.231
+    }
+   ]
+  },
+  {
+   "id": "question",
+   "chunks": [
+    {
+     "text": "Et surtout, on interroge le dossier avec ses propres mots.",
+     "file": "question_0.wav",
+     "dur": 3.704
+    },
+    {
+     "text": "« A-t-elle déjà fait une chute ? »",
+     "file": "question_1.wav",
+     "dur": 1.621
+    },
+    {
+     "text": "Archmy répond en une phrase, et montre les passages exacts du dossier.",
+     "file": "question_2.wav",
+     "dur": 4.067
+    },
+    {
+     "text": "Même quand le mot n'y figure pas : « retrouvée au sol » est bien compris comme une chute.",
+     "file": "question_3.wav",
+     "dur": 4.949
+    }
+   ]
+  },
+  {
+   "id": "sombre",
+   "chunks": [
+    {
+     "text": "L'interface est pensée pour le personnel soignant :",
+     "file": "sombre_0.wav",
+     "dur": 2.485
+    },
+    {
+     "text": "de grands caractères, une police très lisible,",
+     "file": "sombre_1.wav",
+     "dur": 2.629
+    },
+    {
+     "text": "et un mode sombre pour les services de nuit.",
+     "file": "sombre_2.wav",
+     "dur": 2.049
+    }
+   ]
+  },
+  {
+   "id": "confiance",
+   "chunks": [
+    {
+     "text": "La confiance est au cœur d'Archmy.",
+     "file": "confiance_0.wav",
+     "dur": 1.687
+    },
+    {
+     "text": "Chaque réponse cite sa source.",
+     "file": "confiance_1.wav",
+     "dur": 1.722
+    },
+    {
+     "text": "Chaque consultation est tracée, comme pour le dossier papier.",
+     "file": "confiance_2.wav",
+     "dur": 3.513
+    },
+    {
+     "text": "Et toute erreur peut être signalée à l'équipe des archives.",
+     "file": "confiance_3.wav",
+     "dur": 2.992
+    }
+   ]
+  },
+  {
+   "id": "origine",
+   "chunks": [
+    {
+     "text": "Archmy est né d'un besoin exprimé par l'hôpital de Moulins,",
+     "file": "origine_0.wav",
+     "dur": 3.245
+    },
+    {
+     "text": "et a été conçu lors du hackathon organisé par Epitech, en partenariat avec l'hôpital.",
+     "file": "origine_1.wav",
+     "dur": 5.751
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "chunks": [
+    {
+     "text": "Archmy.",
+     "file": "outro_0.wav",
+     "dur": 0.515
+    },
+    {
+     "text": "Le passé médical du patient, au service de ses soins d'aujourd'hui.",
+     "file": "outro_1.wav",
+     "dur": 3.875
+    }
+   ]
+  }
+ ]
+}

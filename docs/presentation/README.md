@@ -1,6 +1,6 @@
 # Vidéo de présentation Archmy
 
-**Version actuelle** : [`archmy-presentation-apercu-sans-voix.mp4`](archmy-presentation-apercu-sans-voix.mp4), aperçu de 2 min 32 en 1080p avec sous-titres et musique, sans narrateur (la voix off sera ajoutée dans une prochaine version). Les sources sont dans [`source/`](source/).
+**Version actuelle** : [`archmy-presentation.mp4`](archmy-presentation.mp4), vidéo de 2 min 28 en 1080p avec narrateur (voix ElevenLabs « Adrian Laurent », modèle eleven_multilingual_v2, offre gratuite, crédit affiché en fin de vidéo), sous-titres et musique. Les sources sont dans [`source/`](source/) ; les phrases enregistrées sont dans `source/audio-elevenlabs/`.
 
 Chaîne de rendu de la vidéo (1920×1080, 25 i/s, ~2 min 30) : 12 scènes animées en HTML, capturées image par image, sous-titres incrustés, musique générée localement et voix off française.
 
@@ -19,7 +19,7 @@ Prérequis : accès réseau à `speech.platform.bing.com` (voix neuronale Micros
 
 ```bash
 pip install edge-tts playwright numpy
-cd source && python3 tts.py edge            # voix fr-FR-HenriNeural ; VOICE=fr-FR-DeniseNeural pour une voix féminine
+cd source && SRC_DIR=audio-elevenlabs python3 tts.py files   # voix ElevenLabs déjà enregistrée ; sinon `tts.py eleven` (clé API) ou `tts.py edge` (voix Microsoft gratuite)
 CHROME=/opt/pw-browsers/chromium python3 build.py --out out/archmy-presentation.mp4
 ```
 
