@@ -13,7 +13,8 @@ Archmy est un projet de numérisation des archives médicales hospitalières, de
 .
 ├── README.md
 └── docs/
-    └── adr/          Architecture Decision Records (ADR-001 à ADR-014)
+    ├── adr/          Architecture Decision Records (ADR-001 à ADR-014)
+    └── presentation/ Vidéo de présentation de l'application et ses sources
 ```
 
 ### Documentation
@@ -21,6 +22,7 @@ Archmy est un projet de numérisation des archives médicales hospitalières, de
 | Dossier | Contenu |
 |---------|---------|
 | [`docs/adr/`](docs/adr/) | Les décisions d'architecture, de l'architecture cible au banc d'essai. Voir l'[index des ADR](docs/adr/README.md). |
+| [`docs/presentation/`](docs/presentation/) | La vidéo de présentation de l'application (aperçu sans narrateur) et sa chaîne de rendu. |
 
 ## Statut
 

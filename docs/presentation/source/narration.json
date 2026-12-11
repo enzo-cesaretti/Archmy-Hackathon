@@ -1,0 +1,62 @@
+[
+  {"id": "intro", "chunks": [
+    "Archmy.",
+    "Les archives patients, enfin lisibles."
+  ]},
+  {"id": "contexte", "chunks": [
+    "À l'hôpital de Moulins, des décennies d'histoire médicale dorment dans les archives papier.",
+    "Des dossiers patients du dix-neuvième siècle à aujourd'hui,",
+    "imprimés, dactylographiés, et très souvent écrits à la main."
+  ]},
+  {"id": "probleme", "chunks": [
+    "Pourtant, au chevet du patient, ces informations restent hors de portée.",
+    "Retrouver une allergie ou un antécédent peut prendre de longues minutes,",
+    "quand ce n'est pas tout simplement impossible."
+  ]},
+  {"id": "solution", "chunks": [
+    "Archmy change la donne.",
+    "Les documents sont numérisés, lus par une intelligence artificielle capable de déchiffrer l'écriture manuscrite,",
+    "puis organisés en un dossier clair.",
+    "Tout ce travail se fait en amont : à l'écran, il ne reste que l'essentiel."
+  ]},
+  {"id": "recherche", "chunks": [
+    "Tout commence par une recherche simple.",
+    "Un nom, une date de naissance, ou le bracelet du patient :",
+    "en quelques secondes, ses archives sont là."
+  ]},
+  {"id": "dossier", "chunks": [
+    "Le dossier s'ouvre sur ce qu'il faut savoir pour les soins,",
+    "comme une allergie à la pénicilline notée en mille neuf cent quatre-vingt-sept.",
+    "Et chaque information indique le document d'où elle provient."
+  ]},
+  {"id": "synthese", "chunks": [
+    "Le récapitulatif retrace son parcours, du plus récent au plus ancien :",
+    "chutes, opérations, maladies au long cours.",
+    "Des décennies d'archives, résumées en une seule page."
+  ]},
+  {"id": "question", "chunks": [
+    "Et surtout, on interroge le dossier avec ses propres mots.",
+    "« A-t-elle déjà fait une chute ? »",
+    "Archmy répond en une phrase, et montre les passages exacts du dossier.",
+    "Même quand le mot n'y figure pas : « retrouvée au sol » est bien compris comme une chute."
+  ]},
+  {"id": "sombre", "chunks": [
+    "L'interface est pensée pour le personnel soignant :",
+    "de grands caractères, une police très lisible,",
+    "et un mode sombre pour les services de nuit."
+  ]},
+  {"id": "confiance", "chunks": [
+    "La confiance est au cœur d'Archmy.",
+    "Chaque réponse cite sa source.",
+    "Chaque consultation est tracée, comme pour le dossier papier.",
+    "Et toute erreur peut être signalée à l'équipe des archives."
+  ]},
+  {"id": "origine", "chunks": [
+    "Archmy est né d'un besoin exprimé par l'hôpital de Moulins,",
+    "et a été conçu lors du hackathon organisé par Epitech, en partenariat avec l'hôpital."
+  ]},
+  {"id": "outro", "chunks": [
+    "Archmy.",
+    "Le passé médical du patient, au service de ses soins d'aujourd'hui."
+  ]}
+]
