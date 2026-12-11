@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#0A1820}
+body{font-family:'Atkinson Hyperlegible',Inter,sans-serif;-webkit-font-smoothing:antialiased}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden}
+.scene{position:absolute;inset:0;display:none;overflow:hidden}
+.light{background:radial-gradient(1100px 700px at 8% 0%,rgba(11,95,120,.10),transparent 60%),radial-gradient(1000px 700px at 100% 100%,rgba(242,165,58,.13),transparent 60%),#F5F7F8;color:#12212B}
+.dark{background:radial-gradient(1100px 800px at 85% 10%,rgba(11,95,120,.42),transparent 62%),radial-gradient(900px 700px at 0% 100%,rgba(242,165,58,.10),transparent 60%),#0A1820;color:#F2F6F8}
+.dust{position:absolute;inset:0;pointer-events:none}
+.dust i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff}
+/* header */
+.hdr{position:absolute;left:96px;top:64px;display:flex;gap:22px;align-items:center}
+.mark{width:64px;height:64px;border-radius:16px;background:#0B5F78;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 8px 24px rgba(11,95,120,.25)}
+.dark .mark{background:#0E7391}
+.lbl{font-size:16px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#B4530F;margin-bottom:6px}
+.dark .lbl{color:#F2A53A}
+.ttl{font-size:50px;font-weight:700;line-height:1.08;letter-spacing:-.01em}
+.em{color:#0B5F78}.dark .em{color:#F2A53A}
+.sub{font-size:22px;color:#4A5A65;margin-top:10px}.dark .sub{color:#A9BCC6}
+.partner{position:absolute;right:96px;top:84px;font-size:17px;color:#4A5A65;text-align:right;line-height:1.35}
+.dark .partner{color:#9DB2BD}
+.partner b{color:#12212B}.dark .partner b{color:#F2F6F8}
+/* caption */
+#cap{position:absolute;left:50%;bottom:54px;transform:translateX(-50%);max-width:1500px;background:rgba(10,22,30,.84);color:#fff;font-size:29px;line-height:1.3;padding:12px 26px;border-radius:12px;text-align:center;z-index:50;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+/* browser window */
+.win{position:absolute;border-radius:20px;overflow:hidden;background:#F4F6F8;box-shadow:0 40px 100px rgba(8,30,40,.28),0 0 0 1px rgba(11,95,120,.10)}
+.dark .win{box-shadow:0 40px 120px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
+.chrome{height:46px;background:#E9EEF1;display:flex;align-items:center;gap:9px;padding:0 18px;position:relative;z-index:2}
+.chrome i{width:13px;height:13px;border-radius:50%;background:#C9D3D9}
+.chrome i:nth-child(1){background:#F07D6B}.chrome i:nth-child(2){background:#F2C14E}.chrome i:nth-child(3){background:#5CC28A}
+.url{margin-left:22px;flex:0 1 520px;height:28px;border-radius:8px;background:#fff;color:#4A5A65;font-size:15px;display:flex;align-items:center;gap:8px;padding:0 12px}
+.vp{position:absolute;left:0;right:0;top:46px;bottom:0;overflow:hidden}
+.cam{position:absolute;left:0;top:0;transform-origin:0 0;width:1440px}
+.cam img{position:absolute;left:0;top:0;width:1440px;display:block}
+.hl{position:absolute;border:4px solid #F2A53A;border-radius:14px;box-shadow:0 0 0 9999px rgba(10,24,32,.0)}
+.ring{position:absolute;border:4px solid #F2A53A;border-radius:12px;box-shadow:0 0 0 6px rgba(242,165,58,.25)}
+/* cards */
+.card{position:absolute;background:#fff;border-radius:20px;box-shadow:0 18px 50px rgba(8,30,40,.12);border:1px solid #E1E7EA;padding:30px}
+.dark .card{background:#11262F;border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 60px rgba(0,0,0,.35);backdrop-filter:blur(6px)}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;font-size:22px;font-weight:700;background:#fff;border:1px solid #DDE3E7;color:#12212B;box-shadow:0 8px 24px rgba(8,30,40,.08)}
+.dark .chip{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#F2F6F8;box-shadow:none}
+.ico{width:64px;height:64px;border-radius:18px;background:#E3F1F5;display:flex;align-items:center;justify-content:center;color:#0B5F78}
+.dark .ico{background:rgba(95,195,217,.14);color:#7FD3E6}
+.ct{font-size:30px;font-weight:700;margin-top:22px;line-height:1.15}
+.cd{font-size:21px;line-height:1.45;color:#4A5A65;margin-top:10px}
+.dark .cd{color:#A9BCC6}
+.num{font-size:15px;font-weight:700;letter-spacing:.14em;color:#B4530F;margin-top:18px}
+.dark .num{color:#F2A53A}
+/* paper */
+.paper{position:absolute;width:420px;height:560px;background:#F4EBD6;border-radius:6px;box-shadow:0 30px 70px rgba(0,0,0,.45);padding:34px 36px;color:#5B4630;overflow:hidden}
+.paper:after{content:"";position:absolute;inset:0;background:radial-gradient(400px 300px at 80% 20%,rgba(255,255,255,.25),transparent),radial-gradient(500px 400px at 0% 100%,rgba(120,80,30,.16),transparent);pointer-events:none}
+.paper h4{margin:0 0 6px;font-family:Georgia,serif;font-style:italic;font-weight:400;font-size:22px;color:#4A3520}
+.paper .ln{height:1px;background:rgba(90,60,30,.25);margin:4px 0 14px}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 INTRO -->
+<section class="scene light" id="intro">
+  <svg width="1920" height="1080" style="position:absolute;inset:0">
+    <circle data-a="ring@0" cx="960" cy="470" r="250" fill="none" stroke="rgba(11,95,120,.16)" stroke-width="2"/>
+    <circle data-a="ring@0.25" cx="960" cy="470" r="380" fill="none" stroke="rgba(11,95,120,.11)" stroke-width="2"/>
+    <circle data-a="ring@0.5" cx="960" cy="470" r="530" fill="none" stroke="rgba(242,165,58,.16)" stroke-width="2"/>
+  </svg>
+  <div data-a="pop@0.2" style="position:absolute;left:885px;top:250px;width:150px;height:150px;border-radius:38px;background:#0B5F78;display:flex;align-items:center;justify-content:center;box-shadow:0 30px 70px rgba(11,95,120,.35)">
+    <svg width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v13H3z"/><path d="M3 7l2-3h14l2 3"/><path d="M10 12h4"/></svg>
+  </div>
+  <div data-a="up@c0" style="position:absolute;left:0;right:0;top:440px;text-align:center;font-size:150px;font-weight:700;letter-spacing:-.03em;color:#12212B">Arch<span style="color:#0B5F78">my</span></div>
+  <div data-a="up@c1" style="position:absolute;left:0;right:0;top:640px;text-align:center;font-size:36px;color:#4A5A65">Les archives patients, <b style="color:#B4530F">enfin lisibles</b></div>
+  <div data-a="bar@c1+0.3" style="position:absolute;left:810px;top:720px;width:300px;height:4px;border-radius:4px;background:linear-gradient(90deg,#0B5F78,#F2A53A);transform-origin:0 50%"></div>
+</section>
+
+<!-- 2 CONTEXTE -->
+<section class="scene dark" id="contexte">
+  <div class="dust"></div>
+  <div style="position:absolute;left:120px;top:190px;width:860px">
+    <div data-a="pop@0" class="mark" style="width:84px;height:84px;border-radius:22px;margin-bottom:46px"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v13H3z"/><path d="M3 7l2-3h14l2 3"/><path d="M10 12h4"/></svg></div>
+    <div data-a="up@0.2" class="lbl" style="font-size:18px">Moulins · Allier</div>
+    <div data-a="up@0.4" style="font-size:78px;font-weight:700;line-height:1.05;letter-spacing:-.02em">Des décennies d'histoire médicale<br><span style="color:#F2A53A">sur papier</span></div>
+    <div style="display:flex;gap:16px;margin-top:54px;flex-wrap:wrap">
+      <span data-a="up@c1" class="chip" style="font-size:26px;padding:16px 26px"><span style="color:#F2A53A">XIXᵉ siècle</span> → aujourd'hui</span>
+    </div>
+    <div style="display:flex;gap:14px;margin-top:18px">
+      <span data-a="up@c2" class="chip">Imprimé</span>
+      <span data-a="up@c2+0.5" class="chip">Dactylographié</span>
+      <span data-a="up@c2+1.0" class="chip" style="border-color:#F2A53A;color:#F2A53A">Manuscrit</span>
+    </div>
+  </div>
+  <div data-a="fade@0.3" id="papers" style="position:absolute;left:1080px;top:170px;width:760px;height:740px"></div>
+</section>
+
+<!-- 3 PROBLEME -->
+<section class="scene light" id="probleme">
+  <div class="hdr"><div class="mark" data-a="pop@0"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v13H3z"/><path d="M3 7l2-3h14l2 3"/><path d="M10 12h4"/></svg></div>
+    <div data-a="left@0.1"><div class="lbl">Le constat</div><div class="ttl">L'information existe, mais reste <span class="em">hors de portée</span></div></div></div>
+  <div data-a="up@0.3" id="bigpaper" class="paper" style="left:190px;top:250px;width:560px;height:660px;transform:rotate(-2deg)"></div>
+  <div data-a="fade@c0+0.4" id="magnifier" style="position:absolute;left:0;top:0;width:150px;height:150px">
+    <svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="#0B5F78" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="6.5" fill="rgba(255,255,255,.35)"/><path d="M15 15l6 6" stroke-width="2.6"/></svg>
+  </div>
+  <div class="card" data-a="right@c0+0.6" style="left:900px;top:300px;width:860px;display:flex;gap:26px;align-items:center;padding:28px 32px">
+    <div class="ico"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h5"/></svg></div>
+    <div><div style="font-size:30px;font-weight:700">Des milliers de pages à feuilleter</div><div class="cd" style="margin-top:4px">Des dossiers papier accumulés sur des générations</div></div></div>
+  <div class="card" data-a="right@c1" style="left:900px;top:470px;width:860px;display:flex;gap:26px;align-items:center;padding:28px 32px">
+    <div class="ico" style="background:#FFF1DE;color:#B4530F"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
+    <div><div style="font-size:30px;font-weight:700">Des écritures difficiles à lire</div><div class="cd" style="margin-top:4px">Notes manuscrites, abréviations, encre passée</div></div></div>
+  <div class="card" data-a="right@c2" style="left:900px;top:640px;width:860px;display:flex;gap:26px;align-items:center;padding:28px 32px">
+    <div class="ico"><svg id="clock" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path id="clockhand" d="M12 12V7"/><path d="M12 12l3 2"/></svg></div>
+    <div><div style="font-size:30px;font-weight:700">Des minutes précieuses au chevet</div><div class="cd" style="margin-top:4px">Allergies, antécédents, chutes : l'information arrive trop tard</div></div></div>
+</section>
+
+<!-- 4 SOLUTION -->
+<section class="scene dark" id="solution">
+  <div class="dust"></div>
+  <div class="hdr"><div class="mark" data-a="pop@0"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v13H3z"/><path d="M3 7l2-3h14l2 3"/><path d="M10 12h4"/></svg></div>
+    <div data-a="left@0.1"><div class="lbl">La solution</div><div class="ttl">Archmy <span class="em">numérise, lit et organise</span></div></div></div>
+  <div data-a="bar@c1" style="position:absolute;left:300px;top:528px;width:1320px;height:4px;background:linear-gradient(90deg,#5FC3D9,#F2A53A);transform-origin:0 50%;border-radius:4px;opacity:.7"></div>
+  <div class="card" data-a="up@c1" style="left:120px;top:330px;width:390px;height:390px">
+    <div class="ico"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M4 12h16"/></svg></div>
+    <div class="num">ÉTAPE 1</div><div class="ct">Numériser</div><div class="cd">Chaque document papier est scanné, page par page.</div></div>
+  <div class="card" data-a="up@c1+1.6" style="left:560px;top:330px;width:390px;height:390px">
+    <div class="ico"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M5 17l.8 1.9L8 20l-2.2.9L5 23l-.8-2.1L2 20l2.2-1.1z"/></svg></div>
+    <div class="num">ÉTAPE 2</div><div class="ct">Lire</div><div class="cd">L'IA déchiffre l'imprimé, le dactylographié et le manuscrit.</div></div>
+  <div class="card" data-a="up@c2" style="left:1000px;top:330px;width:390px;height:390px">
+    <div class="ico"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8 12h8M8 16h5"/></svg></div>
+    <div class="num">ÉTAPE 3</div><div class="ct">Organiser</div><div class="cd">Un dossier clair, daté, où chaque information est sourcée.</div></div>
+  <div class="card" data-a="up@c3" style="left:1440px;top:330px;width:390px;height:390px;border-color:rgba(242,165,58,.5)">
+    <div class="ico" style="background:rgba(242,165,58,.16);color:#F2A53A"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+    <div class="num">ÉTAPE 4</div><div class="ct">Consulter</div><div class="cd">À l'écran, seulement l'essentiel, en quelques secondes.</div></div>
+  </section>
+
+<!-- 5 RECHERCHE -->
+<section class="scene light" id="recherche">
+  <div class="hdr"><div class="mark" data-a="pop@0"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></div>
+    <div data-a="left@0.1"><div class="lbl">Étape 1 · Rechercher</div><div class="ttl">Retrouver un patient <span class="em">en quelques secondes</span></div></div></div>
+  <div class="win" data-a="rise@0.2" style="left:270px;top:205px;width:1380px;height:740px" data-cam='[["0",720,420,1.0],["c1",620,340,1.55],["c2",720,420,1.05],["c2+1",700,470,1.2]]'>
+    <div class="chrome"><i></i><i></i><i></i><div class="url"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4A5A65" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>archmy · Archives patients</div></div>
+    <div class="vp"><div class="cam"><img src="img/Main_base.png"><img data-a="fade@c2" src="img/Main_duval.png">
+      <div class="ring" data-a="pulse@c1" style="left:168px;top:300px;width:1110px;height:74px"></div>
+      <div class="ring" data-a="pulse@c2+0.6" style="left:138px;top:468px;width:840px;height:106px"></div></div></div>
+  </div>
+</section>
+
+<!-- 6 DOSSIER -->
+<section class="scene light" id="dossier">
+  <div class="hdr"><div class="mark" data-a="pop@0"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></svg></div>
+    <div data-a="left@0.1"><div class="lbl">Étape 2 · Consulter le dossier</div><div class="ttl">Ce qu'il faut savoir, <span class="em">pour les soins</span></div></div></div>
+  <div class="win" data-a="rise@0.2" style="left:150px;top:205px;width:1180px;height:740px" data-cam='[["0",720,400,0.98],["c0+0.8",560,860,1.25],["c1",540,800,1.55],["c2",560,900,1.3]]'>
+    <div class="chrome"><i></i><i></i><i></i><div class="url"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4A5A65" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>archmy · Mme Jeanne DUVAL</div></div>
+    <div class="vp"><div class="cam"><img src="img/Dossier_base.png">
+      <div class="ring" data-a="pulse@c1" style="left:166px;top:740px;width:784px;height:70px"></div></div></div>
+  </div>
+  <div class="card" data-a="right@c2" style="left:1380px;top:330px;width:420px">
+    <div class="ico" style="background:#FFF1DE;color:#B4530F"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div>
+    <div class="ct">Chaque information a sa source</div>
+    <div class="cd">« Allergie à la pénicilline » → compte rendu d'hospitalisation, mars 1987.</div></div>
+  <div class="card" data-a="right@c1" style="left:1380px;top:690px;width:420px;padding:24px 30px">
+    <div style="display:flex;align-items:center;gap:14px"><span style="width:14px;height:14px;border-radius:50%;background:#B4530F"></span><span style="font-size:24px;font-weight:700">Allergie signalée en tête</span></div>
+    <div class="cd" style="font-size:19px">Visible dès l'ouverture du dossier.</div></div>
+</section>
+
+<!-- 7 SYNTHESE -->
+<section class="scene light" id="synthese">
+  <div class="hdr"><div class="mark" data-a="pop@0"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13"/></svg></div>
+    <div data-a="left@0.1"><div class="lbl">Étape 3 · Le récapitulatif</div><div class="ttl">Toute une vie médicale, <span class="em">en une page</span></div></div></div>
+  <div class="win" data-a="rise@0.2" style="left:150px;top:205px;width:1180px;height:740px" data-cam='[["0",720,380,0.98],["c0+0.6",560,700,1.15],["c1",560,1050,1.15],["c2",720,900,0.62]]'>
+    <div class="chrome"><i></i><i></i><i></i><div class="url"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4A5A65" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>archmy · Récapitulatif du dossier</div></div>
+    <div class="vp"><div class="cam"><img src="img/Synthese_all.png"></div></div>
+  </div>
+  <div style="position:absolute;left:1390px;top:330px;display:flex;flex-direction:column;gap:20px">
+    <span data-a="right@c1" class="chip"><span style="width:14px;height:14px;border-radius:50%;background:#B4530F"></span>Chutes</span>
+    <span data-a="right@c1+0.6" class="chip"><span style="width:14px;height:14px;border-radius:50%;background:#0B5F78"></span>Opérations</span>
+    <span data-a="right@c1+1.2" class="chip"><span style="width:14px;height:14px;border-radius:50%;background:#4A5A65"></span>Maladies au long cours</span>
+    <div data-a="up@c2" class="card" style="position:relative;width:410px;margin-top:30px;padding:26px 30px">
+      <div style="font-size:50px;font-weight:700;color:#0B5F78;line-height:1;white-space:nowrap">1958 → 2008</div>
+      <div class="cd">Les antécédents, du plus récent au plus ancien</div></div>
+  </div>
+</section>
+
+<!-- 8 QUESTION -->
+<section class="scene dark" id="question">
+  <div class="dust"></div>
+  <div class="hdr"><div class="mark" data-a="pop@0"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
+    <div data-a="left@0.1"><div class="lbl">Étape 4 · Interroger le dossier</div><div class="ttl">Posez votre question, <span class="em">avec vos mots</span></div></div></div>
+  <div class="win" data-a="rise@0.2" style="left:270px;top:205px;width:1380px;height:740px" data-cam='[["0",720,560,0.95],["c0+0.6",620,265,1.6],["c2",560,500,1.45],["c3",600,1010,1.5]]'>
+    <div class="chrome"><i></i><i></i><i></i><div class="url"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4A5A65" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>archmy · Recherche dans le dossier</div></div>
+    <div class="vp"><div class="cam"><img src="img/Recherche_base.png">
+      <div id="typebox" style="position:absolute;left:180px;top:229px;width:880px;height:54px;background:#fff;border-radius:10px;font-size:20px;color:#12212B;display:flex;align-items:center;padding-left:20px;font-family:'Atkinson Hyperlegible'"><span id="typed"></span><span id="caret" style="display:inline-block;width:2px;height:24px;background:#0B5F78;margin-left:2px"></span></div>
+      <div class="ring" data-a="pulse@c2" style="left:140px;top:392px;width:836px;height:218px"></div>
+      <div class="ring" data-a="pulse@c3+0.8" style="left:306px;top:1098px;width:158px;height:42px;border-radius:8px"></div></div></div>
+  </div>
+</section>
+
+<!-- 9 SOMBRE -->
+<section class="scene dark" id="sombre">
+  <div class="dust"></div>
+  <div class="hdr"><div class="mark" data-a="pop@0"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div>
+    <div data-a="left@0.1"><div class="lbl">Conçue pour le terrain</div><div class="ttl">De jour <span class="em">comme de nuit</span></div></div></div>
+  <div class="win" data-a="rise@0.2" style="left:110px;top:205px;width:1240px;height:740px" data-cam='[["0",720,470,1.0],["c2",720,520,1.0]]'>
+    <div class="chrome" id="sombrechrome"><i></i><i></i><i></i><div class="url">archmy · Recherche dans le dossier</div></div>
+    <div class="vp"><div class="cam"><img src="img/Recherche_allergie.png"><img id="darkimg" src="img/Recherche-sombre_allergie.png"></div>
+      <div id="wipe" style="position:absolute;top:0;bottom:0;width:4px;background:#F2A53A;box-shadow:0 0 20px rgba(242,165,58,.8)"><div style="position:absolute;top:50%;left:-22px;width:48px;height:48px;margin-top:-24px;border-radius:50%;background:#F2A53A;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0A1820" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div></div></div>
+  </div>
+  <div style="position:absolute;left:1410px;top:300px;display:flex;flex-direction:column;gap:22px;width:420px">
+    <div class="card" data-a="right@c0+0.4" style="position:relative;padding:24px 28px"><div style="font-size:42px;font-weight:700;color:#F2A53A">Aa</div><div style="font-size:24px;font-weight:700;margin-top:6px">Police très lisible</div><div class="cd" style="font-size:18px">Atkinson Hyperlegible</div></div>
+    <div class="card" data-a="right@c1" style="position:relative;padding:24px 28px"><div style="font-size:24px;font-weight:700">Grands caractères</div><div class="cd" style="font-size:18px">Contrastes forts, cibles larges</div></div>
+    <div class="card" data-a="right@c2" style="position:relative;padding:24px 28px;border-color:rgba(242,165,58,.5)"><div style="font-size:24px;font-weight:700">Mode sombre</div><div class="cd" style="font-size:18px">Pour les services de nuit</div></div>
+  </div>
+</section>
+
+<!-- 10 CONFIANCE -->
+<section class="scene light" id="confiance">
+  <div class="hdr"><div class="mark" data-a="pop@0"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+    <div data-a="left@0.1"><div class="lbl">Confiance</div><div class="ttl">Une IA qui <span class="em">montre ses sources</span></div></div></div>
+  <div class="card" data-a="up@c1" style="left:120px;top:300px;width:540px;height:470px;border-top:6px solid #0B5F78">
+    <div class="ico" style="width:84px;height:84px;border-radius:22px"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h5"/></svg></div>
+    <div class="ct" style="font-size:36px">Réponse sourcée</div><div class="cd" style="font-size:23px">Chaque information renvoie au document d'origine et à sa date.</div>
+    <div style="margin-top:26px;padding:14px 18px;border-radius:12px;background:#F2F6F8;font-size:19px;color:#24343E">Source : compte rendu d'hospitalisation, mars 1987</div></div>
+  <div class="card" data-a="up@c2" style="left:690px;top:300px;width:540px;height:470px;border-top:6px solid #0B5F78">
+    <div class="ico" style="width:84px;height:84px;border-radius:22px"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+    <div class="ct" style="font-size:36px">Consultation tracée</div><div class="cd" style="font-size:23px">Qui a ouvert quel dossier, quand et pourquoi : comme pour le papier.</div></div>
+  <div class="card" data-a="up@c3" style="left:1260px;top:300px;width:540px;height:470px;border-top:6px solid #B4530F">
+    <div class="ico" style="width:84px;height:84px;border-radius:22px;background:#FFF1DE;color:#B4530F"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4h11l-1 4 5 0-2 6H4"/></svg></div>
+    <div class="ct" style="font-size:36px">Erreur signalable</div><div class="cd" style="font-size:23px">Un doute ? L'équipe des archives vérifie et corrige.</div>
+    <div style="margin-top:26px;display:inline-flex;padding:14px 22px;border-radius:12px;border:2px solid #0B5F78;color:#0B5F78;font-size:20px;font-weight:700">Signaler une erreur</div></div>
+</section>
+
+<!-- 11 ORIGINE -->
+<section class="scene dark" id="origine">
+  <div class="dust"></div>
+  <div class="hdr"><div class="mark" data-a="pop@0"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/><circle cx="12" cy="12" r="3"/></svg></div>
+    <div data-a="left@0.1"><div class="lbl">Origine du projet</div><div class="ttl">Né d'un <span class="em">besoin du terrain</span></div></div></div>
+  <div class="card" data-a="up@c0" style="left:200px;top:320px;width:680px;height:420px;padding:44px">
+    <div class="num" style="margin-top:0">L'IDÉE</div>
+    <div style="font-size:52px;font-weight:700;margin-top:16px;line-height:1.1">Hôpital<br>de Moulins</div>
+    <div class="cd" style="font-size:24px;margin-top:20px">Le besoin : rendre les archives patients consultables et exploitables au quotidien.</div></div>
+  <div data-a="pop@c1-0.3" style="position:absolute;left:910px;top:500px;width:100px;height:60px;display:flex;align-items:center;justify-content:center"><svg width="80" height="40" viewBox="0 0 80 40" fill="none" stroke="#F2A53A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h68M58 6l14 14-14 14"/></svg></div>
+  <div class="card" data-a="up@c1" style="left:1040px;top:320px;width:680px;height:420px;padding:44px;border-color:rgba(242,165,58,.5)">
+    <div class="num" style="margin-top:0">LA PREUVE DE CONCEPT</div>
+    <div style="font-size:52px;font-weight:700;margin-top:16px;line-height:1.1">Hackathon Epitech<br><span style="color:#F2A53A">× Hôpital de Moulins</span></div>
+    <div class="cd" style="font-size:24px;margin-top:20px">Études, état de l'art et prototype réalisés pendant le hackathon.</div></div>
+</section>
+
+<!-- 12 OUTRO -->
+<section class="scene dark" id="outro">
+  <div class="dust"></div>
+  <svg width="1920" height="1080" style="position:absolute;inset:0">
+    <circle data-a="ring@0" cx="960" cy="440" r="300" fill="none" stroke="rgba(95,195,217,.16)" stroke-width="2"/>
+    <circle data-a="ring@0.3" cx="960" cy="440" r="460" fill="none" stroke="rgba(242,165,58,.14)" stroke-width="2"/>
+  </svg>
+  <div data-a="pop@0.1" style="position:absolute;left:900px;top:230px;width:120px;height:120px;border-radius:32px;background:#0E7391;display:flex;align-items:center;justify-content:center;box-shadow:0 30px 80px rgba(14,115,145,.45)">
+    <svg width="66" height="66" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v13H3z"/><path d="M3 7l2-3h14l2 3"/><path d="M10 12h4"/></svg></div>
+  <div data-a="up@c0" style="position:absolute;left:0;right:0;top:385px;text-align:center;font-size:140px;font-weight:700;letter-spacing:-.03em">Arch<span style="color:#F2A53A">my</span></div>
+  <div data-a="up@c1" style="position:absolute;left:0;right:0;top:580px;text-align:center;font-size:36px;color:#C9D7DE">Le passé médical du patient, <b style="color:#fff">au service de ses soins d'aujourd'hui</b></div>
+  <div data-a="fade@c1+1.2" style="position:absolute;left:0;right:0;top:700px;text-align:center;font-size:20px;letter-spacing:.14em;text-transform:uppercase;color:#8FA6B1">Hackathon Epitech × Hôpital de Moulins</div>
+</section>
+
+<div id="cap"></div>
+<div id="black" style="position:absolute;inset:0;background:#000;opacity:0;z-index:60"></div>
+</div>
+
+<script src="timeline.js"></script>
+<script>
+const TL = window.TL;
+const ease = x => x<=0?0:x>=1?1:1-Math.pow(1-x,3);
+const easeIO = x => x<=0?0:x>=1?1:(x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2);
+// deterministic pseudo random
+let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+
+// dust
+document.querySelectorAll('.dust').forEach(d=>{for(let i=0;i<70;i++){const e=document.createElement('i');e.dataset.x=rnd()*1920;e.dataset.y=rnd()*1080;e.dataset.v=4+rnd()*10;e.dataset.o=.08+rnd()*.35;e.dataset.s=1+rnd()*2.2;d.appendChild(e)}});
+
+// handwriting / typed lines on paper
+function scribble(w, y, amp){let p=`M0 ${y}`;let x=0;while(x<w){const step=6+rnd()*10;x+=step;p+=` Q${x-step/2} ${y+(rnd()-.5)*amp*2} ${x} ${y+(rnd()-.5)*amp}`;}return p}
+function paperHTML(kind, w, h, title){
+  let s=`<h4>${title}</h4><div class="ln"></div><svg width="${w-72}" height="${h-120}" style="display:block">`;
+  let y=22;
+  while(y<h-140){
+    if(kind==='hand'){const lw=(w-72)*(.55+rnd()*.45);s+=`<path d="${scribble(lw,y,4)}" stroke="#3E2A17" stroke-opacity="${.55+rnd()*.3}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;y+=30+rnd()*8}
+    else {let x=0;const lw=(w-72)*(.6+rnd()*.4);while(x<lw){const ww=10+rnd()*46;s+=`<rect x="${x}" y="${y-6}" width="${ww}" height="7" fill="#4A3B2C" fill-opacity=".55" rx="1"/>`;x+=ww+8}y+=24}
+  }
+  return s+'</svg>';
+}
+const pp=document.getElementById('papers');
+[['type',40,60,-7,'Compte rendu — 1987'],['hand',300,10,5,'Observation — 1974'],['hand',150,190,-1.5,'Registre des entrées — 1962']].forEach(([k,x,y,r,t],i)=>{
+  const d=document.createElement('div');d.className='paper';d.style.left=x+'px';d.style.top=y+'px';d.dataset.r=r;d.dataset.i=i;d.innerHTML=paperHTML(k,420,560,t);pp.appendChild(d)});
+document.getElementById('bigpaper').innerHTML=paperHTML('hand',560,660,'Feuille d\'observation');
+
+// time spec parsing: "c1+0.3", "0.5", "c2-0.2"
+function spec(sc, s){
+  s=String(s); let m=s.match(/^c(\d+)([+-][\d.]+)?$/);
+  if(m){const c=sc.chunks[+m[1]];return c.start+(m[2]?parseFloat(m[2]):0)}
+  return parseFloat(s);
+}
+const scenes = TL.scenes.map(sc=>({...sc, el:document.getElementById(sc.id)}));
+scenes.forEach(sc=>{
+  sc.anims=[...sc.el.querySelectorAll('[data-a]')].map(e=>{const [type,at]=e.dataset.a.split('@');return {e,type,at:spec(sc,at),base:e.style.transform||''}});
+  sc.cams=[...sc.el.querySelectorAll('[data-cam]')].map(w=>({w,cam:w.querySelector('.cam'),vp:w.querySelector('.vp'),keys:JSON.parse(w.dataset.cam).map(k=>[spec(sc,k[0]),k[1],k[2],k[3]])}));
+});
+
+function applyAnim(a, lt){
+  const D = a.type==='ring'?1.4:a.type==='bar'?1.1:a.type==='rise'?1.0:0.75;
+  const p = ease((lt-a.at)/D);
+  const e=a.e, b=a.base;
+  switch(a.type){
+    case 'fade': e.style.opacity=p; break;
+    case 'up': e.style.opacity=p; e.style.transform=`${b} translateY(${(1-p)*34}px)`; break;
+    case 'rise': e.style.opacity=p; e.style.transform=`${b} translateY(${(1-p)*80}px) scale(${.96+.04*p})`; break;
+    case 'left': e.style.opacity=p; e.style.transform=`${b} translateX(${(1-p)*-40}px)`; break;
+    case 'right': e.style.opacity=p; e.style.transform=`${b} translateX(${(1-p)*60}px)`; break;
+    case 'pop': {const q=lt-a.at<0?0:Math.min(1,(lt-a.at)/0.6); const s=q<=0?.6:1+Math.sin(q*Math.PI)*.08*(1-q)+(1-ease(q))*-.4; e.style.opacity=ease(q); e.style.transform=`${b} scale(${q>=1?1:Math.max(.6,s)})`; break;}
+    case 'ring': e.style.opacity=p; e.setAttribute('transform',`translate(960 ${e.getAttribute('cy')}) scale(${.7+.3*p+Math.max(0,lt-a.at)*.006}) translate(-960 -${e.getAttribute('cy')})`); break;
+    case 'bar': e.style.opacity=Math.min(1,p*3); e.style.transform=`${b} scaleX(${p})`; break;
+    case 'pulse': {const q=lt-a.at; if(q<0){e.style.opacity=0;break;} const o=ease(q/.4); e.style.opacity=o; const g=(Math.sin(q*4)+1)/2; e.style.boxShadow=`0 0 0 ${6+g*8}px rgba(242,165,58,${.18+.12*g})`; break;}
+  }
+}
+function camAt(keys, lt){
+  if(lt<=keys[0][0]) return keys[0].slice(1);
+  for(let i=0;i<keys.length-1;i++){
+    const [t0,...a]=keys[i],[t1,...b]=keys[i+1];
+    if(lt<t1){ const D=Math.min(t1-t0,1.6); const p=easeIO((lt-t0)/D); return a.map((v,j)=>v+(b[j]-v)*p) }
+  }
+  return keys[keys.length-1].slice(1);
+}
+function drawScene(sc, lt){
+  sc.el.style.display='block';
+  sc.anims.forEach(a=>applyAnim(a,lt));
+  sc.cams.forEach(c=>{
+    const W=c.vp.clientWidth,H=c.vp.clientHeight,k=W/1440;
+    let [x,y,s]=camAt(c.keys,lt);
+    s*=1+lt*0.004; // lente dérive
+    const z=k*s;
+    c.cam.style.transform=`translate(${W/2-x*z}px,${H/2-y*z}px) scale(${z})`;
+  });
+  sc.el.querySelectorAll('.dust i').forEach(e=>{
+    const y=(+e.dataset.y - lt*e.dataset.v + 1080*4)%1080;
+    e.style.transform=`translate(${+e.dataset.x+Math.sin(lt*.5+ +e.dataset.y)*10}px,${y}px) scale(${e.dataset.s})`;
+    e.style.opacity=e.dataset.o*(.6+.4*Math.sin(lt*1.3+ +e.dataset.x));
+  });
+  // scène spécifiques
+  if(sc.id==='contexte'){ pp.querySelectorAll('.paper').forEach(d=>{const i=+d.dataset.i;const p=ease((lt-0.3-i*0.35)/1);d.style.opacity=p;d.style.transform=`translateY(${(1-p)*60+Math.sin(lt*.6+i)*6}px) rotate(${+d.dataset.r+Math.sin(lt*.4+i)*.6}deg)`}) }
+  if(sc.id==='probleme'){ const m=document.getElementById('magnifier'); const q=Math.max(0,lt-sc.chunks[0].start); m.style.transform=`translate(${300+Math.sin(q*.9)*170}px,${450+Math.cos(q*.6)*150}px)`;
+    document.getElementById('clockhand').setAttribute('transform',`rotate(${lt*120} 12 12)`); }
+  if(sc.id==='question'){ const txt='A-t-elle déjà fait une chute ?'; const t0=sc.chunks[1].start-0.2; const n=Math.max(0,Math.min(txt.length,Math.floor((lt-t0)/0.055)));
+    document.getElementById('typed').textContent=txt.slice(0,n); document.getElementById('caret').style.opacity=(n<txt.length||Math.floor(lt*2)%2==0)&&lt<sc.chunks[2].start?1:0;
+    document.getElementById('typebox').style.opacity = lt>sc.chunks[2].start+0.5?0:1; }
+  if(sc.id==='sombre'){ const vp=sc.el.querySelector('.vp'); const W=vp.clientWidth; const a=sc.chunks[2].start-0.6; const p=easeIO((lt-a)/2.2);
+    const xw=W*(1-p*0.5) - Math.max(0,lt-a-2.2)*0; const x=W*(1-0.5*p)+Math.sin(lt*.8)*(p>=1?0:0);
+    // la zone sombre occupe la droite à partir de x
+    const camEl=sc.el.querySelector('.cam'); const m=new DOMMatrixReadOnly(getComputedStyle(camEl).transform); const sx=(x-m.e)/m.a;
+    document.getElementById('darkimg').style.clipPath=`inset(0 0 0 ${sx}px)`; const w=document.getElementById('wipe'); w.style.left=(x-2)+'px'; w.style.opacity=ease((lt-a+0.3)/0.4);
+    const ch=document.getElementById('sombrechrome'); ch.style.background=p>.5?'#1C2B33':'#E9EEF1'; }
+}
+function render(t){
+  let cur=0; for(let i=0;i<scenes.length;i++) if(t>=scenes[i].start) cur=i;
+  scenes.forEach(s=>s.el.style.display='none');
+  const sc=scenes[cur], lt=t-sc.start, X=0.7;
+  if(cur>0 && lt<X){ const pv=scenes[cur-1]; drawScene(pv, t-pv.start); pv.el.style.opacity=1; pv.el.style.zIndex=1; }
+  drawScene(sc, lt); sc.el.style.zIndex=2; sc.el.style.opacity = cur>0? ease(lt/X) : Math.min(1,t/0.8);
+  // sous-titres
+  const cap=document.getElementById('cap'); let txt='',op=0;
+  for(const s of scenes) for(const c of s.chunks){ const a=s.start+c.start, b=a+c.dur+0.25; if(t>=a-0.1&&t<b){txt=c.text;op=Math.min(1,(t-a+0.1)/0.15,(b-t)/0.15)} }
+  cap.textContent=txt; cap.style.opacity=txt?op:0;
+  document.getElementById('black').style.opacity = Math.max(0,(t-(TL.total-1.0))/1.0);
+}
+window.render=render;
+</script>
+</body>
+</html>
