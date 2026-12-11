@@ -1,4 +1,9 @@
-# Archmy
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/archmy-logo-sombre.svg">
+    <img src="docs/assets/archmy-logo.svg" alt="Archmy" width="380">
+  </picture>
+</h1>
 
 Archmy est un projet de numérisation des archives médicales hospitalières, des documents du XIXe siècle à aujourd'hui, dont une grande partie est manuscrite. L'objectif est de rendre ces archives consultables et exploitables grâce à la reconnaissance de texte (OCR et reconnaissance d'écriture manuscrite), tout en respectant les exigences de confidentialité des données de santé.
 
@@ -14,6 +19,7 @@ Archmy est un projet de numérisation des archives médicales hospitalières, de
 ├── README.md
 └── docs/
     ├── adr/          Architecture Decision Records (ADR-001 à ADR-014)
+    ├── assets/       Logo du projet (SVG, versions claire et sombre)
     └── diagrammes/   Diagrammes (protocole de numérisation)
 ```
 
@@ -22,6 +28,7 @@ Archmy est un projet de numérisation des archives médicales hospitalières, de
 | Dossier | Contenu |
 |---------|---------|
 | [`docs/adr/`](docs/adr/) | Les décisions d'architecture, de l'architecture cible au banc d'essai. Voir l'[index des ADR](docs/adr/README.md). |
+| [`docs/assets/`](docs/assets/) | Logo Archmy : [version claire](docs/assets/archmy-logo.svg), [version sombre](docs/assets/archmy-logo-sombre.svg), [icône seule](docs/assets/archmy-icone.svg). |
 | [`docs/diagrammes/`](docs/diagrammes/) | [Diagramme du protocole de numérisation](docs/diagrammes/protocole-de-numerisation.pdf). |
 
 ## Statut

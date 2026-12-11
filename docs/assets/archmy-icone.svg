@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-label="Archmy">
+<title>Archmy</title>
+<g transform="translate(0 0)">
+  <rect width="64" height="64" rx="14" fill="#0B5F78"/>
+  <path d="M20 12H37L46 21V50a2 2 0 0 1-2 2H20a2 2 0 0 1-2-2V14a2 2 0 0 1 2-2Z" fill="#FFFFFF"/>
+  <path d="M37 12V19a2 2 0 0 0 2 2H46Z" fill="#A9D3DC"/>
+  <path d="M23 29c1.6-3.4 3.4-3.4 4.6 0s3 3.4 4.6 0 3-3.4 4.6 0 2.4 2.6 4.2 0" fill="none" stroke="#0B5F78" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M23 37H41M23 43H35" fill="none" stroke="#0B5F78" stroke-width="2.6" stroke-linecap="round"/>
+</g>
+</svg>
